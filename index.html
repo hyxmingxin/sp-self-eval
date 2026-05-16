@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SP小圈/微大圈 · 自我评价表</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 12px 40px;
+    background: #f5f5f7;
+    color: #1d1d1f;
+  }
+  h1 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #86868b;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  .legend {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    font-size: 12px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 3px; }
+  .legend-dot {
+    display: inline-block; width: 18px; height: 18px;
+    border-radius: 4px; text-align: center; line-height: 18px;
+    font-size: 10px; color: #fff; font-weight: 600; flex-shrink: 0;
+  }
+  .d1 { background: #e8e8ed; color: #666; }
+  .d2 { background: #ffe5e5; color: #b33; }
+  .d3 { background: #fff3cd; color: #856404; }
+
+  .table-wrap {
+    width: 100%; overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 28px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  table {
+    width: 100%; border-collapse: collapse;
+    background: #fff; font-size: 13px; min-width: 680px;
+  }
+  th {
+    background: #1d1d1f; color: #fff; padding: 10px 6px;
+    text-align: center; font-weight: 500; white-space: nowrap;
+  }
+  th:first-child { text-align: center; width: 30px; }
+  th:nth-child(2) { text-align: left; min-width: 72px; }
+  th:nth-child(3) { text-align: left; min-width: 120px; }
+  th:nth-child(4) { text-align: left; min-width: 110px; }
+  td {
+    padding: 8px 6px; border-bottom: 1px solid #e8e8ed; vertical-align: top;
+  }
+  td:first-child { text-align: center; font-weight: 600; color: #86868b; }
+  td:nth-child(2) { font-weight: 600; font-size: 13px; }
+  td:nth-child(3) { font-size: 12px; color: #333; }
+  td:nth-child(4) { font-size: 12px; color: #555; }
+  td:nth-child(n+5):nth-child(-n+9) { text-align: center; }
+  tr:hover { background: #f8f8fa; }
+  input[type="checkbox"] {
+    width: 18px; height: 18px; cursor: pointer;
+    accent-color: #1d1d1f;
+  }
+
+  .section-title {
+    font-size: 18px; font-weight: 600; margin: 30px 0 2px;
+  }
+  .section-sub {
+    color: #86868b; font-size: 12px; margin-bottom: 12px;
+  }
+
+  .tip-box {
+    background: #fff; border-left: 4px solid #1d1d1f;
+    border-radius: 0 8px 8px 0; padding: 12px 16px;
+    margin-top: 20px; font-size: 13px; color: #555;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 20px; }
+  .btn {
+    padding: 10px 32px; background: #1d1d1f; color: #fff;
+    border: none; border-radius: 22px; font-size: 15px;
+    cursor: pointer; font-family: inherit; width: fit-content;
+  }
+  .btn:hover { background: #333; }
+  .btn-secondary { background: #e8e8ed; color: #333; }
+  .btn-secondary:hover { background: #d0d0d5; }
+  .self-eval-wrap { max-width: 600px; margin: 24px auto 0; text-align: center; }
+  .self-eval-label { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .self-eval-input {
+    width: 100%; max-width: 500px; padding: 10px 14px;
+    border: 1px solid #d0d0d5; border-radius: 10px;
+    font-size: 14px; font-family: inherit; resize: vertical;
+    outline: none; box-sizing: border-box;
+  }
+  .self-eval-input:focus { border-color: #1d1d1f; }
+  .tip-rotate {
+  text-align: center; font-size: 13px; color: #86868b;
+  margin: 2px 0 8px;
+}
+    margin: 12px 16px; padding: 10px 14px;
+    background: #f5f5f7; border-radius: 8px;
+    font-size: 13px; color: #333; line-height: 1.5;
+    word-wrap: break-word;
+  }
+  .card-self-eval-label {
+    font-weight: 600; font-size: 12px; color: #86868b;
+    margin-bottom: 4px;
+  }
+
+  /* ========== 属性卡 ========== */
+  #card-area {
+    display: none; margin-bottom: 24px;
+  }
+  .result-card {
+    background: #fff; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    font-size: 13px;
+  }
+  .card-header {
+    background: #1d1d1f; color: #fff; text-align: center;
+    padding: 18px 16px 14px;
+  }
+  .card-header h2 { margin: 0; font-size: 18px; font-weight: 600; }
+  .card-header .card-sub { font-size: 12px; color: #aaa; margin-top: 2px; }
+
+  .card-body { padding: 14px 16px 10px; }
+  .card-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 5px 0; border-bottom: 1px solid #f0f0f0;
+  }
+  .card-item:last-child { border-bottom: none; }
+  .card-label { width: 80px; font-weight: 500; flex-shrink: 0; font-size: 12px; }
+  .card-bar-wrap { flex: 1; display: flex; align-items: center; gap: 8px; }
+  .card-bar-bg {
+    flex: 1; height: 10px; background: #f0f0f0; border-radius: 5px; overflow: hidden;
+  }
+  .card-bar-fill {
+    height: 100%; border-radius: 5px; transition: width 0.6s ease;
+  }
+  .card-score { font-size: 12px; color: #666; white-space: nowrap; width: 60px; text-align: right; }
+
+  /* bars colors */
+  .bar-1 { background: #1d1d1f; }
+  .bar-2 { background: #e74c3c; }
+  .bar-3 { background: #e67e22; }
+  .bar-4 { background: #27ae60; }
+  .bar-5 { background: #3498db; }
+  .bar-6 { background: #9b59b6; }
+  .bar-7 { background: #e84393; }
+  .bar-8 { background: #00b894; }
+
+  .card-highlights {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    padding: 10px 16px 14px;
+  }
+  .card-highlight-item {
+    background: #f5f5f7; border-radius: 6px; padding: 5px 10px;
+    font-size: 12px;
+  }
+  .card-highlight-item strong { color: #1d1d1f; }
+  .card-footer {
+    text-align: center; padding: 10px 16px 16px;
+    font-size: 12px; color: #86868b; border-top: 1px solid #f0f0f0;
+  }
+
+  .btn-card-share {
+    display: block; width: fit-content; margin: 10px auto 0;
+    padding: 8px 20px; background: #fff; color: #1d1d1f;
+    border: 1.5px solid #1d1d1f; border-radius: 20px;
+    font-size: 13px; cursor: pointer; font-family: inherit;
+  }
+  .btn-card-share:hover { background: #f5f5f7; }
+
+  .contact-line {
+    text-align: center; margin-top: 30px; padding: 16px;
+    color: #86868b; font-size: 13px; border-top: 1px solid #e8e8ed;
+  }
+
+  /* ========== 手机优化 ========== */
+  @media (max-width: 640px) {
+    body { padding: 12px 6px 30px; }
+    h1 { font-size: 20px; }
+    .section-title { font-size: 16px; }
+    table { min-width: 620px; font-size: 12px; }
+    th { padding: 8px 4px; }
+    td { padding: 7px 4px; }
+    th:nth-child(3), td:nth-child(3) { display: none; }
+    input[type="checkbox"] { width: 20px; height: 20px; }
+    .result-card { font-size: 12px; }
+    .card-label { width: 70px; font-size: 11px; }
+  }
+  @media (max-width: 420px) {
+    table { min-width: 560px; }
+    td:nth-child(4) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<h1>SP小圈/微大圈 · 自我评价表</h1>
+<p class="subtitle">所有项目按三档勾选，填完可生成属性卡分享</p>
+<p class="tip-rotate">📱 手机建议横屏填写，体验更佳</p>
+
+<div class="legend">
+  <span class="legend-item"><span class="legend-dot d1">1</span> 完全无感</span>
+  <span class="legend-item"><span class="legend-dot d2">2</span> 还行</span>
+  <span class="legend-item"><span class="legend-dot d3">3</span> 明显喜欢</span>
+</div>
+
+<!-- ========== 结果属性卡 ========== -->
+<div id="card-area">
+  <div class="result-card" id="resultCard">
+    <div class="card-header">
+      <h2>🎀 我的 SP 小圈属性</h2>
+      <div class="card-sub" id="cardDate"></div>
+    </div>
+    <div class="card-body" id="cardBody"></div>
+    <div class="card-self-eval" id="cardSelfEval" style="display:none">
+      <div class="card-self-eval-label">📝 自我评价</div>
+      <div id="cardSelfEvalText"></div>
+    </div>
+    <div class="card-highlights" id="cardHighlights"></div>
+    <div class="card-footer">
+      🔗 圈内好友交流群 · V：hanyu_0904
+    </div>
+  </div>
+  <button class="btn-card-share" onclick="scrollToCard()">📸 截图分享 · 已置顶</button>
+</div>
+
+<!-- ========== 一、心理感受 ========== -->
+<div class="section-title">一、心理感受</div>
+<div class="section-sub">按圈内主流需求热度从高到低排列</div>
+<div class="table-wrap">
+<table>
+<thead>
+  <tr>
+    <th>#</th>
+    <th>感受</th>
+    <th>具体描述</th>
+    <th>核心快感</th>
+    <th>完全无感</th><th>还行</th><th>明显喜欢</th>
+      </tr>
+</thead>
+<tbody>
+  <tr><td>1</td><td>权力交换</td><td>交出控制权，让对方决定节奏、强度、开始和结束</td><td>脑子关机的轻松感。什么都不用想，只需要听话——圈子的地基</td><td><input type="checkbox" name="r1" value="1"></td><td><input type="checkbox" name="r1" value="2"></td><td><input type="checkbox" name="r1" value="3"></td></tr>
+  <tr><td>2</td><td>羞耻感</td><td>暴露脆弱部位、被迫摆屈辱姿势、被言语训斥</td><td>被完全"看见"的安全感。最难堪的样子对方也接受</td><td><input type="checkbox" name="r2" value="1"></td><td><input type="checkbox" name="r2" value="2"></td><td><input type="checkbox" name="r2" value="3"></td></tr>
+  <tr><td>3</td><td>秩序 / 纪律感</td><td>有规矩有后果：犯错要汇报、违规要领罚</td><td>规则让关系踏实，挨打是有理由的——对方在意你有没有遵守约定</td><td><input type="checkbox" name="r3" value="1"></td><td><input type="checkbox" name="r3" value="2"></td><td><input type="checkbox" name="r3" value="3"></td></tr>
+  <tr><td>4</td><td>被照顾<br><span style="font-weight:400;font-size:11px;color:#86868b;">（Aftercare）</span></td><td>事后的拥抱、揉伤、盖毯子、轻轻说话哄着</td><td>被"还回来"的安心感。被打得很惨后被温柔对待——反差本身就是快感</td><td><input type="checkbox" name="r4" value="1"></td><td><input type="checkbox" name="r4" value="2"></td><td><input type="checkbox" name="r4" value="3"></td></tr>
+  <tr><td>5</td><td>臣服漂浮<br><span style="font-weight:400;font-size:11px;color:#86868b;">（Sub Space）</span></td><td>到一定阶段后大脑放空、意识模糊、现实感变淡</td><td>很多人追的"终点"。焦虑内耗全消失，像浮在温水里</td><td><input type="checkbox" name="r5" value="1"></td><td><input type="checkbox" name="r5" value="2"></td><td><input type="checkbox" name="r5" value="3"></td></tr>
+  <tr><td>6</td><td>恋痛</td><td>承受疼痛本身，被工具责打时又疼又爽的感觉</td><td>疼的时候身体释放内啡肽，带来天然愉悦。SP 绕不开的身体核心</td><td><input type="checkbox" name="r6" value="1"></td><td><input type="checkbox" name="r6" value="2"></td><td><input type="checkbox" name="r6" value="3"></td></tr>
+  <tr><td>7</td><td>标记 / 归属</td><td>留下痕迹、淤青、印子，几天才消</td><td>原始的归属确认。看到痕迹就想到他，只有你俩懂的暗号</td><td><input type="checkbox" name="r7" value="1"></td><td><input type="checkbox" name="r7" value="2"></td><td><input type="checkbox" name="r7" value="3"></td></tr>
+  <tr><td>8</td><td>情感宣泄</td><td>中途或结束后大哭、发抖、情绪爆发</td><td>委屈和压力有了合法出口，日常哭不出来的东西在这里释放</td><td><input type="checkbox" name="r8" value="1"></td><td><input type="checkbox" name="r8" value="2"></td><td><input type="checkbox" name="r8" value="3"></td></tr>
+  <tr><td>9</td><td>仪式感</td><td>走流程：自呈、摆工具、报数、事后道谢</td><td>被郑重对待，不是乱打一气——"认真的"本身就有安全感</td><td><input type="checkbox" name="r9" value="1"></td><td><input type="checkbox" name="r9" value="2"></td><td><input type="checkbox" name="r9" value="3"></td></tr>
+  <tr><td>10</td><td>感官反馈</td><td>听响声、皮肤升温、结束后火烧火燎的感觉</td><td>持续的身体信号让你明确感觉到"正在被管/被占有"</td><td><input type="checkbox" name="r10" value="1"></td><td><input type="checkbox" name="r10" value="2"></td><td><input type="checkbox" name="r10" value="3"></td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ========== 二、工具类型 ========== -->
+<div class="section-title">二、工具类型</div>
+<div class="section-sub">对每种工具的喜好程度</div>
+<div class="table-wrap">
+<table>
+<thead>
+  <tr>
+    <th>#</th><th>工具</th><th>特点</th><th>典型体验</th>
+    <th>完全无感</th><th>还行</th><th>明显喜欢</th>  </tr>
+</thead>
+<tbody>
+  <tr><td>1</td><td>小红</td><td>细红色藤条状，圈内经典"名器"</td><td>痛感清脆尖锐，留痕漂亮，知名度极高</td><td><input type="checkbox" name="t1" value="1"></td><td><input type="checkbox" name="t1" value="2"></td><td><input type="checkbox" name="t1" value="3"></td></tr>
+  <tr><td>2</td><td>小绿</td><td>细绿色藤条状，小红同款不同色</td><td>和小红体验接近，常作为"姐妹款"搭配使用</td><td><input type="checkbox" name="t2" value="1"></td><td><input type="checkbox" name="t2" value="2"></td><td><input type="checkbox" name="t2" value="3"></td></tr>
+  <tr><td>3</td><td>藤条</td><td>细长有弹性，痕印分明</td><td>痛感尖锐集中，留痕最明显，属于偏重工具</td><td><input type="checkbox" name="t3" value="1"></td><td><input type="checkbox" name="t3" value="2"></td><td><input type="checkbox" name="t3" value="3"></td></tr>
+  <tr><td>4</td><td>皮拍</td><td>皮质拍打工具，形状多样</td><td>声音清脆响亮，痛感面积大，疼但不太容易伤</td><td><input type="checkbox" name="t4" value="1"></td><td><input type="checkbox" name="t4" value="2"></td><td><input type="checkbox" name="t4" value="3"></td></tr>
+  <tr><td>5</td><td>手</td><td>最基础，有体温，力度可调</td><td>亲近感强，适合热身和 OTK，痛感温和但掌印清晰</td><td><input type="checkbox" name="t5" value="1"></td><td><input type="checkbox" name="t5" value="2"></td><td><input type="checkbox" name="t5" value="3"></td></tr>
+  <tr><td>6</td><td>亚克力板</td><td>透明硬质板材，有分量</td><td>痛感硬朗直接，声音响亮，视觉效果特别</td><td><input type="checkbox" name="t6" value="1"></td><td><input type="checkbox" name="t6" value="2"></td><td><input type="checkbox" name="t6" value="3"></td></tr>
+  <tr><td>7</td><td>厚木拍</td><td>厚重木质拍板，分量最重</td><td>痛感深沉厚重，声音发闷，属于重度工具</td><td><input type="checkbox" name="t7" value="1"></td><td><input type="checkbox" name="t7" value="2"></td><td><input type="checkbox" name="t7" value="3"></td></tr>
+  <tr><td>8</td><td>数据线</td><td>日常物品，随手可得</td><td>痛感非常尖锐，留细长条形痕，适合"就地正法"</td><td><input type="checkbox" name="t8" value="1"></td><td><input type="checkbox" name="t8" value="2"></td><td><input type="checkbox" name="t8" value="3"></td></tr>
+  <tr><td>9</td><td>衣架</td><td>日常物品，随手可得</td><td>痛感清晰尖锐，塑料或金属衣架体验不同</td><td><input type="checkbox" name="t9" value="1"></td><td><input type="checkbox" name="t9" value="2"></td><td><input type="checkbox" name="t9" value="3"></td></tr>
+  <tr><td>10</td><td>拖鞋</td><td>穿在脚上打，羞辱感强</td><td>痛感和羞耻感双重叠加，圈内经典日常工具</td><td><input type="checkbox" name="t10" value="1"></td><td><input type="checkbox" name="t10" value="2"></td><td><input type="checkbox" name="t10" value="3"></td></tr>
+  <tr><td>11</td><td>热熔棒</td><td>热熔胶棒，硬而有弹性</td><td>痛感集中尖锐，圈内偏进阶的小众工具</td><td><input type="checkbox" name="t11" value="1"></td><td><input type="checkbox" name="t11" value="2"></td><td><input type="checkbox" name="t11" value="3"></td></tr>
+  <tr><td>12</td><td>戒尺</td><td>规整长条形，仪式感强</td><td>和秩序/纪律感高度绑定，常用于管教场景</td><td><input type="checkbox" name="t12" value="1"></td><td><input type="checkbox" name="t12" value="2"></td><td><input type="checkbox" name="t12" value="3"></td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ========== 三、挨打部位 ========== -->
+<div class="section-title">三、身体挨打部位</div>
+<div class="section-sub">对不同部位被责打的喜好程度</div>
+<div class="table-wrap">
+<table>
+<thead>
+  <tr>
+    <th>#</th><th>部位</th><th>常见玩法</th><th>体验关键词</th>
+    <th>完全无感</th><th>还行</th><th>明显喜欢</th>  </tr>
+</thead>
+<tbody>
+  <tr><td>1</td><td>屁股</td><td>手打、工具打，最经典的核心部位</td><td>肉厚安全，痛感层次丰富，SP 的绝对主战场</td><td><input type="checkbox" name="b1" value="1"></td><td><input type="checkbox" name="b1" value="2"></td><td><input type="checkbox" name="b1" value="3"></td></tr>
+  <tr><td>2</td><td>大腿</td><td>光腿打或用工具，常作为屁股的延伸</td><td>痛感敏锐，区域大，适合热身过渡或集中责打</td><td><input type="checkbox" name="b2" value="1"></td><td><input type="checkbox" name="b2" value="2"></td><td><input type="checkbox" name="b2" value="3"></td></tr>
+  <tr><td>3</td><td>手心</td><td>用戒尺、板子打手心</td><td>传统的惩罚部位，和"学生/犯错"的心理暗示强绑定</td><td><input type="checkbox" name="b3" value="1"></td><td><input type="checkbox" name="b3" value="2"></td><td><input type="checkbox" name="b3" value="3"></td></tr>
+  <tr><td>4</td><td>耳光</td><td>手掌扇脸，羞辱感和掌控感极强</td><td>最具侮辱性的责打方式，心理冲击远大于身体疼痛</td><td><input type="checkbox" name="b4" value="1"></td><td><input type="checkbox" name="b4" value="2"></td><td><input type="checkbox" name="b4" value="3"></td></tr>
+  <tr><td>5</td><td>乳头</td><td>拍打、拧掐、用工具夹或抽打</td><td>痛感非常敏锐，和色情高度关联，疼痛与快感一线之隔</td><td><input type="checkbox" name="b5" value="1"></td><td><input type="checkbox" name="b5" value="2"></td><td><input type="checkbox" name="b5" value="3"></td></tr>
+  <tr><td>6</td><td>阴部</td><td>拍打阴唇、阴蒂，或用工具轻抽</td><td>最敏感的私密部位，疼痛与性快感高度交织，信任度要求极高</td><td><input type="checkbox" name="b6" value="1"></td><td><input type="checkbox" name="b6" value="2"></td><td><input type="checkbox" name="b6" value="3"></td></tr>
+  <tr><td>7</td><td>胸部 / 乳房</td><td>拍打、鞭抽或用工具责打</td><td>区域敏感，痛感明显，视觉冲击力强</td><td><input type="checkbox" name="b7" value="1"></td><td><input type="checkbox" name="b7" value="2"></td><td><input type="checkbox" name="b7" value="3"></td></tr>
+  <tr><td>8</td><td>后背</td><td>用散鞭、皮带等抽打背部</td><td>面积大，适合感官类的责打，痛感相对较浅</td><td><input type="checkbox" name="b8" value="1"></td><td><input type="checkbox" name="b8" value="2"></td><td><input type="checkbox" name="b8" value="3"></td></tr>
+  <tr><td>9</td><td>脚心</td><td>用板子、尺子等打脚底</td><td>非常敏感，瘙痒感和痛感混合，属于偏趣味性的责罚</td><td><input type="checkbox" name="b9" value="1"></td><td><input type="checkbox" name="b9" value="2"></td><td><input type="checkbox" name="b9" value="3"></td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ========== 四、挨打程度 ========== -->
+<div class="section-title">四、挨打程度</div>
+<div class="section-sub">对承受强度的偏好</div>
+<div class="table-wrap">
+<table>
+<thead>
+  <tr>
+    <th>#</th><th>程度</th><th>表现特征</th><th>适用场景</th>
+    <th>完全无感</th><th>还行</th><th>明显喜欢</th>  </tr>
+</thead>
+<tbody>
+  <tr><td>1</td><td>轻度</td><td>皮肤泛红、微热，痕迹几小时内消退</td><td>日常调情、轻微的惩戒提醒</td><td><input type="checkbox" name="i1" value="1"></td><td><input type="checkbox" name="i1" value="2"></td><td><input type="checkbox" name="i1" value="3"></td></tr>
+  <tr><td>2</td><td>中轻度</td><td>明显发红、微肿，痕迹持续一天左右</td><td>普通的惩戒管教，有较明显的痛感和记忆</td><td><input type="checkbox" name="i2" value="1"></td><td><input type="checkbox" name="i2" value="2"></td><td><input type="checkbox" name="i2" value="3"></td></tr>
+  <tr><td>3</td><td>中度</td><td>淤青、紫痕浮现，持续数天</td><td>严肃的惩罚，需要几天时间恢复和"回味"</td><td><input type="checkbox" name="i3" value="1"></td><td><input type="checkbox" name="i3" value="2"></td><td><input type="checkbox" name="i3" value="3"></td></tr>
+  <tr><td>4</td><td>中重度</td><td>大面积淤血、明显肿胀、行动受轻微影响</td><td>重度惩戒，常用于犯错较重或追求极限的玩家</td><td><input type="checkbox" name="i4" value="1"></td><td><input type="checkbox" name="i4" value="2"></td><td><input type="checkbox" name="i4" value="3"></td></tr>
+  <tr><td>5</td><td>重度</td><td>破皮、渗血点，需要较长时间恢复</td><td>非常进阶，仅限于非常有经验且明确同意的玩家</td><td><input type="checkbox" name="i5" value="1"></td><td><input type="checkbox" name="i5" value="2"></td><td><input type="checkbox" name="i5" value="3"></td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ========== 五、其他调教 ========== -->
+<div class="section-title">五、其他调教</div>
+<div class="section-sub">对肛门、捆绑、滴蜡、姜罚、角色扮演等扩展玩法的接受和喜好程度</div>
+<div class="table-wrap">
+<table>
+<thead>
+  <tr>
+    <th>#</th><th>项目</th><th>说明</th><th>体验关键词</th>
+    <th>完全无感</th><th>还行</th><th>明显喜欢</th>  </tr>
+</thead>
+<tbody>
+  <tr><td>1</td><td>肛塞</td><td>日常或责打时佩戴中小号肛塞</td><td>被撑开和填满的感觉,归属和服从的象征</td><td><input type=checkbox name=a1 value=1></td><td><input type=checkbox name=a1 value=2></td><td><input type=checkbox name=a1 value=3></td></tr>
+  <tr><td>2</td><td>震动棒</td><td>使用震动类道具刺激下体和肛门内外</td><td>快感导向,疼痛和愉悦混合</td><td><input type=checkbox name=a2 value=1></td><td><input type=checkbox name=a2 value=2></td><td><input type=checkbox name=a2 value=3></td></tr>
+  <tr><td>3</td><td>绳子</td><td>用麻绳或棉绳进行身体束缚,打结固定</td><td>被勒紧的压迫感带来安全感,绳艺有视觉美感</td><td><input type=checkbox name=a3 value=1></td><td><input type=checkbox name=a3 value=2></td><td><input type=checkbox name=a3 value=3></td></tr>
+  <tr><td>4</td><td>束缚</td><td>手铐、绑带等限制肢体活动</td><td>失去反抗能力,无处可逃的无助感</td><td><input type=checkbox name=a4 value=1></td><td><input type=checkbox name=a4 value=2></td><td><input type=checkbox name=a4 value=3></td></tr>
+  <tr><td>5</td><td>滴蜡</td><td>低温蜡烛滴蜡到身体上</td><td>温度刺激带来独特体感,视觉和仪式感强</td><td><input type=checkbox name=a5 value=1></td><td><input type=checkbox name=a5 value=2></td><td><input type=checkbox name=a5 value=3></td></tr>
+  <tr><td>6</td><td>姜罚</td><td>将生姜削成合适形状置入体内</td><td>天然的灼热刺激,温和但强烈的体感</td><td><input type=checkbox name=a6 value=1></td><td><input type=checkbox name=a6 value=2></td><td><input type=checkbox name=a6 value=3></td></tr>
+  <tr><td>7</td><td>口球</td><td>佩戴口球或口塞限制说话</td><td>无法表达的无助感,唾液失控的羞耻</td><td><input type=checkbox name=a7 value=1></td><td><input type=checkbox name=a7 value=2></td><td><input type=checkbox name=a7 value=3></td></tr>
+  <tr><td>8</td><td>感官剥夺</td><td>蒙眼、戴耳塞等削弱部分感官</td><td>失去视觉后触觉更敏感,未知带来的紧张感</td><td><input type=checkbox name=a8 value=1></td><td><input type=checkbox name=a8 value=2></td><td><input type=checkbox name=a8 value=3></td></tr>
+  <tr><td>9</td><td>角色扮演</td><td>DDLG、动物扮演等情景代入</td><td>暂时变成另一个身份,心理层面的沉浸感</td><td><input type=checkbox name=a9 value=1></td><td><input type=checkbox name=a9 value=2></td><td><input type=checkbox name=a9 value=3></td></tr>
+  <tr><td>10</td><td>羞辱play</td><td>言语训斥、摆屈辱姿势等</td><td>被贬低的羞耻转化为快感,心理刺激强烈</td><td><input type=checkbox name=a10 value=1></td><td><input type=checkbox name=a10 value=2></td><td><input type=checkbox name=a10 value=3></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="section-title">六、管教方式</div>
+<div class="section-sub">对日常管教和约束方式的喜好</div>
+<div class="table-wrap">
+<table>
+<thead>
+  <tr>
+    <th>#</th><th>方式</th><th>说明</th><th>体验关键词</th>
+    <th>完全无感</th><th>还行</th><th>明显喜欢</th>  </tr>
+</thead>
+<tbody>
+  <tr><td>1</td><td>日常报备</td><td>每日主动汇报行程、做了什么等</td><td>被管着的实感，事事有交代的安心</td><td><input type="checkbox" name="d1" value="1"></td><td><input type="checkbox" name="d1" value="2"></td><td><input type="checkbox" name="d1" value="3"></td></tr>
+  <tr><td>2</td><td>作息管教</td><td>规定起床、睡觉时间，违规受罚</td><td>渗透进生活的掌控，连几点睡觉都归他管</td><td><input type="checkbox" name="d2" value="1"></td><td><input type="checkbox" name="d2" value="2"></td><td><input type="checkbox" name="d2" value="3"></td></tr>
+  <tr><td>3</td><td>饮食管教</td><td>规定吃什么、吃多少、不能挑食等</td><td>"连吃饭都要被管"的全面控制感</td><td><input type="checkbox" name="d3" value="1"></td><td><input type="checkbox" name="d3" value="2"></td><td><input type="checkbox" name="d3" value="3"></td></tr>
+  <tr><td>4</td><td>称谓管教</td><td>规定必须叫主人、爸爸、老师等特定称呼</td><td>从嘴上就开始服从，每叫一次都在确认关系</td><td><input type="checkbox" name="d4" value="1"></td><td><input type="checkbox" name="d4" value="2"></td><td><input type="checkbox" name="d4" value="3"></td></tr>
+  <tr><td>5</td><td>强制学习</td><td>规定学习任务、看书、背东西等</td><td>"为你好"式的管教，带有成长督促的意味</td><td><input type="checkbox" name="d5" value="1"></td><td><input type="checkbox" name="d5" value="2"></td><td><input type="checkbox" name="d5" value="3"></td></tr>
+  <tr><td>6</td><td>强制裸体</td><td>指定时间内必须裸体或半裸，随时接受责打</td><td>身体随时可被罚的暴露感，羞耻与服从共存</td><td><input type="checkbox" name="d6" value="1"></td><td><input type="checkbox" name="d6" value="2"></td><td><input type="checkbox" name="d6" value="3"></td></tr>
+  <tr><td>7</td><td>强制自慰</td><td>被命令自慰，或高潮被严格控制</td><td>身体的快感也被掌控，不给高潮就不能高潮</td><td><input type="checkbox" name="d7" value="1"></td><td><input type="checkbox" name="d7" value="2"></td><td><input type="checkbox" name="d7" value="3"></td></tr>
+  <tr><td>8</td><td>体罚</td><td>违规后有明确体罚标准：几下、用什么工具</td><td>规则透明，挨打也是"按规矩来"的，安心感强</td><td><input type="checkbox" name="d8" value="1"></td><td><input type="checkbox" name="d8" value="2"></td><td><input type="checkbox" name="d8" value="3"></td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ========== 七、穿着 ========== -->
+<div class="section-title">七、穿着</div>
+<div class="section-sub">对传统和羞耻着装的喜好</div>
+<div class="table-wrap">
+<table>
+<thead>
+  <tr>
+    <th>#</th><th>穿着</th><th>说明</th><th>体验关键词</th>
+    <th>完全无感</th><th>还行</th><th>明显喜欢</th>  </tr>
+</thead>
+<tbody>
+  <tr><td>1</td><td>JK 制服</td><td>学生感，经典搭配</td><td>和管教/师生角色高度绑定，圈内最经典的穿着</td><td><input type="checkbox" name="c1" value="1"></td><td><input type="checkbox" name="c1" value="2"></td><td><input type="checkbox" name="c1" value="3"></td></tr>
+  <tr><td>2</td><td>女仆装</td><td>女仆制服，服务角色感</td><td>角色扮演感强，"伺候主人"的心理暗示</td><td><input type="checkbox" name="c2" value="1"></td><td><input type="checkbox" name="c2" value="2"></td><td><input type="checkbox" name="c2" value="3"></td></tr>
+  <tr><td>3</td><td>裸体围裙</td><td>只穿围裙，背面全裸</td><td>背面全裸方便责打，羞耻感和实用性兼具</td><td><input type="checkbox" name="c3" value="1"></td><td><input type="checkbox" name="c3" value="2"></td><td><input type="checkbox" name="c3" value="3"></td></tr>
+  <tr><td>4</td><td>开裆 / 露臀装</td><td>专门开裆的丝袜、内裤或连体衣</td><td>随时可以被罚，不需要脱衣服，羞耻感极强</td><td><input type="checkbox" name="c4" value="1"></td><td><input type="checkbox" name="c4" value="2"></td><td><input type="checkbox" name="c4" value="3"></td></tr>
+  <tr><td>5</td><td>汉服 / 旗袍</td><td>传统服饰，端庄感强</td><td>端庄外表和受罚姿态的反差，有特定受众</td><td><input type="checkbox" name="c5" value="1"></td><td><input type="checkbox" name="c5" value="2"></td><td><input type="checkbox" name="c5" value="3"></td></tr>
+  <tr><td>6</td><td>猫耳 / 兽尾</td><td>动物元素配饰</td><td>可爱感和归属感结合，搭配宠物角色扮演</td><td><input type="checkbox" name="c6" value="1"></td><td><input type="checkbox" name="c6" value="2"></td><td><input type="checkbox" name="c6" value="3"></td></tr>
+  <tr><td>7</td><td>项圈/乳夹</td><td>项圈代表归属，乳夹增加乳头刺激</td><td>归属感 + 身体敏感处的双重掌控</td><td><input type="checkbox" name="c7" value="1"></td><td><input type="checkbox" name="c7" value="2"></td><td><input type="checkbox" name="c7" value="3"></td></tr>
+  <tr><td>8</td><td>丁字裤</td><td>极简内裤，暴露感强</td><td>羞耻感和色情感兼具，责打时不需脱</td><td><input type="checkbox" name="c8" value="1"></td><td><input type="checkbox" name="c8" value="2"></td><td><input type="checkbox" name="c8" value="3"></td></tr>
+  <tr><td>9</td><td>泳装</td><td>连体或比基尼泳装</td><td>阳光健康的表面和责打的反差，圈内有特定受众</td><td><input type="checkbox" name="c9" value="1"></td><td><input type="checkbox" name="c9" value="2"></td><td><input type="checkbox" name="c9" value="3"></td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ========== 八、其他 ========== -->
+<div class="section-title">八、其他</div>
+<div class="section-sub">包括罚抄、上药、被主人玩弄、疼爱、训话、检讨等</div>
+<div class="table-wrap">
+<table>
+<thead>
+  <tr>
+    <th>#</th><th>项目</th><th>说明</th><th>体验关键词</th>
+    <th>完全无感</th><th>还行</th><th>明显喜欢</th>  </tr>
+</thead>
+<tbody>
+  <tr><td>1</td><td>训话</td><td>责打前或责打中，被严厉地批评错误</td><td>心理铺垫的关键环节，让身体惩罚有"理由"和"前戏"</td><td><input type="checkbox" name="o1" value="1"></td><td><input type="checkbox" name="o1" value="2"></td><td><input type="checkbox" name="o1" value="3"></td></tr>
+  <tr><td>2</td><td>检讨书</td><td>事后或事前写检讨，描述错误和感受</td><td>把身体体验转化为文字，加深印象，也给主人反馈</td><td><input type="checkbox" name="o2" value="1"></td><td><input type="checkbox" name="o2" value="2"></td><td><input type="checkbox" name="o2" value="3"></td></tr>
+  <tr><td>3</td><td>罚抄</td><td>抄写规定、家规、或认错语句若干遍</td><td>传统惩罚方式，耗时耗力，比体罚更磨人</td><td><input type="checkbox" name="o3" value="1"></td><td><input type="checkbox" name="o3" value="2"></td><td><input type="checkbox" name="o3" value="3"></td></tr>
+  <tr><td>4</td><td>上药</td><td>打完后被主人亲自上药揉伤</td><td>aftercare 的一部分，上药时的触碰和照顾特别温柔</td><td><input type="checkbox" name="o4" value="1"></td><td><input type="checkbox" name="o4" value="2"></td><td><input type="checkbox" name="o4" value="3"></td></tr>
+  <tr><td>5</td><td>被主人玩弄</td><td>被主人随意触摸，摆弄，享用</td><td>身体的支配权完全属于主人，被占有的实感</td><td><input type="checkbox" name="o5" value="1"></td><td><input type="checkbox" name="o5" value="2"></td><td><input type="checkbox" name="o5" value="3"></td></tr>
+  <tr><td>6</td><td>被疼爱</td><td>打完之后的抚摸、亲吻、抱抱、揉揉</td><td>aftercare 的核心，被收拾完又被当成宝贝一样疼爱</td><td><input type="checkbox" name="o6" value="1"></td><td><input type="checkbox" name="o6" value="2"></td><td><input type="checkbox" name="o6" value="3"></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="tip-box">
+  💡 <strong>提示</strong>：所有项目没有标准答案。填完之后点击下方按钮生成属性卡，截图分享给好友。
+</div>
+
+<div class="self-eval-wrap">
+  <div class="self-eval-label">📝 自我评价</div>
+  <textarea class="self-eval-input" id="selfEval" placeholder写一句对自己在圈内的定位或感想吧…" rows="3"></textarea>
+</div>
+
+<div class="btn-wrap">
+  <button class="btn" onclick="calcAndShow()">🎀 生成属性卡</button>
+  <button class="btn btn-secondary" onclick="resetAll()">全部清空</button>
+</div>
+
+<div class="contact-line">
+  🔗 圈内好友交流群 · V：hanyu_0904
+</div>
+
+<script>
+// 单行单选
+document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+  cb.addEventListener('change', function() {
+    if (this.checked) {
+      document.querySelectorAll(`input[name="${this.name}"]`).forEach(c => {
+        if (c !== this) c.checked = false;
+      });
+    }
+  });
+});
+
+function resetAll() {
+  if (!confirm('确定要全部清空吗？')) return;
+  document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+  document.getElementById('card-area').style.display = 'none';
+  document.getElementById('selfEval').value = '';
+}
+
+const sections = [
+  { id: '一、心理感受', prefix: 'r', count: 10, max: 30, color: 'bar-1' },
+  { id: '二、工具类型', prefix: 't', count: 12, max: 36, color: 'bar-2' },
+  { id: '三、挨打部位', prefix: 'b', count: 9, max: 27, color: 'bar-3' },
+  { id: '四、挨打程度', prefix: 'i', count: 5, max: 15, color: 'bar-4' },
+  { id: '五、其他调教', prefix: 'a', count: 10, max: 30, color: 'bar-5' },
+  { id: '六、管教方式', prefix: 'd', count: 8, max: 24, color: 'bar-6' },
+  { id: '七、穿着', prefix: 'c', count: 9, max: 27, color: 'bar-7' },
+  { id: '八、其他', prefix: 'o', count: 6, max: 18, color: 'bar-8' },
+];
+
+// 高分项名称映射（用于展示亮点）
+const highlightNames = {
+  'r': ['权力交换','羞耻感','秩序/纪律感','被照顾','臣服漂浮','恋痛','标记/归属','情感宣泄','仪式感','感官反馈'],
+  't': ['小红','小绿','藤条','皮拍','手','亚克力板','厚木拍','数据线','衣架','拖鞋','热熔棒','戒尺'],
+  'b': ['屁股','大腿','手心','耳光','乳头','阴部','胸部/乳房','后背','脚心'],
+  'i': ['轻度','中轻度','中度','中重度','重度'],
+  'a': ['肛塞','震动棒','绳子','束缚','滴蜡','姜罚','口球','感官剥夺','角色扮演','羞辱play'],
+  'd': ['日常报备','作息管教','饮食管教','称谓管教','强制学习','强制裸体','强制自慰','体罚'],
+  'c': ['JK制服','女仆装','裸体围裙','开裆/露臀装','汉服/旗袍','猫耳/兽尾','项圈/乳夹','丁字裤','泳装'],
+  'o': ['训话','检讨书','罚抄','上药','被主人玩弄','被疼爱'],
+};
+
+function calcAndShow() {
+  const cardBody = document.getElementById('cardBody');
+  const cardHighlights = document.getElementById('cardHighlights');
+  const cardDate = document.getElementById('cardDate');
+
+  // 设置日期
+  const now = new Date();
+  cardDate.textContent = `生成于 ${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')}`;
+
+  let bodyHtml = '';
+  let allHighlights = [];
+  let grandTotal = 0, grandMax = 0;
+
+  sections.forEach(sec => {
+    let total = 0;
+    let topItems = [];
+    for (let i = 1; i <= sec.count; i++) {
+      const checked = document.querySelector(`input[name="${sec.prefix}${i}"]:checked`);
+      if (checked) {
+        const val = parseInt(checked.value);
+        total += val;
+        if (val >= 2) {
+          const name = highlightNames[sec.prefix]?.[i-1] || `${sec.prefix}${i}`;
+          topItems.push({ name, val });
+        }
+      }
+    }
+    const pct = Math.round((total / sec.max) * 100);
+    grandTotal += total;
+    grandMax += sec.max;
+
+    bodyHtml += `
+      <div class="card-item">
+        <div class="card-label">${sec.id}</div>
+        <div class="card-bar-wrap">
+          <div class="card-bar-bg">
+            <div class="card-bar-fill ${sec.color}" style="width:${pct}%"></div>
+          </div>
+          <div class="card-score">${total}/${sec.max}</div>
+        </div>
+      </div>`;
+
+    if (topItems.length > 0) {
+      allHighlights.push({ section: sec.id, items: topItems });
+    }
+  });
+
+  cardBody.innerHTML = bodyHtml;
+
+  // 自我评价
+  const selfEval = document.getElementById('selfEval').value.trim();
+  const cardSelfEval = document.getElementById('cardSelfEval');
+  const cardSelfEvalText = document.getElementById('cardSelfEvalText');
+  if (selfEval) {
+    cardSelfEvalText.textContent = selfEval;
+    cardSelfEval.style.display = 'block';
+  } else {
+    cardSelfEval.style.display = 'none';
+  }
+
+  // 亮点展示
+  let highlightHtml = '';
+  if (allHighlights.length > 0) {
+    highlightHtml = allHighlights.map(h => {
+      const stars = h.items.map(item => `★`.repeat(item.val) + `☆`.repeat(3-item.val)).join(' · ');
+      const names = h.items.map(item => item.name).join('、');
+      return `<div class="card-highlight-item"><strong>${h.section}：</strong>${names}</div>`;
+    }).join('');
+  } else {
+    highlightHtml = '<div class="card-highlight-item">暂未填写评分，勾选后可生成亮点</div>';
+  }
+  cardHighlights.innerHTML = highlightHtml;
+
+  // 显示卡片并滚动到顶部
+  document.getElementById('card-area').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function scrollToCard() {
+  document.getElementById('card-area').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
